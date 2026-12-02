@@ -30,7 +30,7 @@ Para producción, agrega y verifica en Resend el dominio que usarás como remite
 - Registros sanitarios y certificaciones reales (calidad.html)
 - Productos reales de cada línea (productos.html) y sus fotos: hoy son ilustraciones provisionales, ver public/img/productos/LEEME.md
 - Logos reales de marcas y aliados: hoy son ficticios, ver public/img/marcas/LEEME.md y public/img/aliados/LEEME.md
-- URL de la tienda virtual (constante STORE_URL en public/js/main.js y enlaces "Tienda" de las páginas)
+- Tienda virtual (/tienda): productos, precios, banners y condiciones reales en public/js/tienda-datos.js (guía: public/img/tienda/LEEME.md)
 
 ## Estructura
     server.js            servidor Express + endpoint /api/contacto

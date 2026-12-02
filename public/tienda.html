@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tienda virtual | MarketFarma</title>
+<meta name="description" content="Compra medicamentos, productos nutricionales, dermocosmética, cuidado personal e insumos médicos en la tienda virtual de MarketFarma. Pedidos por WhatsApp en Colombia.">
+<meta name="theme-color" content="#104fb6">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<meta property="og:title" content="Tienda virtual | MarketFarma">
+<meta property="og:description" content="Medicamentos, nutricionales, dermocosmética, cuidado personal e insumos médicos. Pedidos por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/img/logo-completo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tienda.css?v=1">
+</head>
+<body>
+<a class="skip" href="#catalogo">Saltar al catálogo</a>
+
+<p class="shop-topbar"><span data-topbar></span></p>
+<header class="shop-header">
+  <div class="shop-wrap shop-bar">
+    <a class="shop-brand" href="/" title="Ir al sitio de MarketFarma"><img src="/img/logo-completo.png" alt="MarketFarma - Medicamentos e Insumos" width="1815" height="312"></a>
+    <form class="shop-search" role="search" data-search-form>
+      <label class="sr-only" for="shop-search-input">Buscar productos</label>
+      <input id="shop-search-input" type="search" placeholder="Buscar productos, marcas o presentaciones…" autocomplete="off" data-search>
+      <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
+    </form>
+    <div class="shop-actions">
+      <a class="shop-action shop-action--wa" data-wa-help target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z"/></svg>
+        <span>Asesoría</span>
+      </a>
+      <button class="shop-action shop-cart-btn" type="button" data-open-cart aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.1l1.6-6.8H6.1"/></svg>
+        <span>Carrito</span>
+        <span class="shop-cart-btn__count" data-cart-count aria-live="polite">0</span>
+      </button>
+    </div>
+  </div>
+  <nav class="shop-cats" aria-label="Categorías">
+    <div class="shop-wrap"><ul data-cat-nav></ul></div>
+  </nav>
+</header>
+
+<main id="contenido">
+  <!-- Carrusel de anuncios: se arma con BANNERS (js/tienda-datos.js) -->
+  <h1 class="sr-only">Tienda virtual MarketFarma</h1>
+  <section class="hero" aria-roledescription="carrusel" aria-label="Anuncios y promociones">
+    <div class="shop-wrap">
+      <div class="hero__frame">
+        <ul class="hero__track" data-hero-track></ul>
+        <button class="hero__nav hero__nav--prev" type="button" aria-label="Anuncio anterior" data-hero-prev>‹</button>
+        <button class="hero__nav hero__nav--next" type="button" aria-label="Anuncio siguiente" data-hero-next>›</button>
+        <div class="hero__controls">
+          <div class="hero__dots" data-hero-dots></div>
+          <button class="hero__pause" type="button" data-hero-pause aria-label="Pausar anuncios">❚❚</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="perks" aria-label="Beneficios">
+    <ul class="shop-wrap perks__list">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><strong>Pedidos a domicilio</strong><span data-perk-envio>Envíos desde Medellín</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/></svg><div><strong>Asesoría por WhatsApp</strong><span>Te acompañamos en tu compra</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><div><strong>Varios medios de pago</strong><span>Transferencia, Nequi o contra entrega</span></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><div><strong>Compra confiable</strong><span>Productos de laboratorios aliados</span></div></li>
+    </ul>
+  </section>
+
+  <section class="shop-section" id="estrella" aria-labelledby="estrella-title">
+    <div class="shop-wrap">
+      <div class="shop-section__head">
+        <div><span class="shop-eyebrow">Lo más pedido</span><h2 id="estrella-title">Productos estrella</h2></div>
+        <button class="shop-link" type="button" data-quick-filter="estrella">Ver todos →</button>
+      </div>
+      <ul class="product-grid product-grid--row" data-featured></ul>
+    </div>
+  </section>
+
+  <section class="shop-section shop-section--alt" id="catalogo" aria-labelledby="catalogo-title">
+    <div class="shop-wrap">
+      <div class="shop-section__head">
+        <div><span class="shop-eyebrow">Todo nuestro portafolio</span><h2 id="catalogo-title">Catálogo de productos</h2></div>
+      </div>
+
+      <div class="catalog">
+        <button class="filters-backdrop" type="button" aria-label="Cerrar filtros" data-filters-close hidden></button>
+        <aside class="filters" id="filtros" aria-label="Filtros" data-filters>
+          <div class="filters__head">
+            <h3>Filtrar productos</h3>
+            <button class="icon-btn filters__close" type="button" aria-label="Cerrar filtros" data-filters-close>×</button>
+          </div>
+          <fieldset class="filters__group">
+            <legend>Categoría</legend>
+            <div data-filter-lineas></div>
+          </fieldset>
+          <fieldset class="filters__group">
+            <legend>Precio</legend>
+            <div class="filters__price">
+              <label><span>Desde</span><input type="number" inputmode="numeric" min="0" step="1000" placeholder="$ mín." data-price-min></label>
+              <label><span>Hasta</span><input type="number" inputmode="numeric" min="0" step="1000" placeholder="$ máx." data-price-max></label>
+            </div>
+          </fieldset>
+          <fieldset class="filters__group">
+            <legend>Mostrar solo</legend>
+            <label class="check"><input type="checkbox" data-flag="ofertas"><span>Productos en oferta</span></label>
+            <label class="check"><input type="checkbox" data-flag="estrella"><span>Productos estrella</span></label>
+            <label class="check"><input type="checkbox" data-flag="disponibles"><span>Disponibles</span></label>
+            <label class="check"><input type="checkbox" data-flag="ventaLibre"><span>Venta libre (sin fórmula)</span></label>
+          </fieldset>
+          <fieldset class="filters__group">
+            <legend>Marca</legend>
+            <div data-filter-marcas></div>
+          </fieldset>
+          <div class="filters__foot">
+            <button class="btn btn--ghost" type="button" data-clear-filters>Limpiar filtros</button>
+            <button class="btn btn--primary filters__apply" type="button" data-filters-close>Ver resultados</button>
+          </div>
+        </aside>
+
+        <div class="catalog__main">
+          <div class="catalog__toolbar">
+            <button class="btn btn--ghost catalog__filters-btn" type="button" data-filters-open aria-controls="filtros">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filtros <span class="pill" data-filter-count hidden></span>
+            </button>
+            <p class="catalog__count" data-result-count aria-live="polite"></p>
+            <label class="catalog__sort"><span>Ordenar por</span>
+              <select data-sort>
+                <option value="relevancia">Relevancia</option>
+                <option value="precio-asc">Precio: menor a mayor</option>
+                <option value="precio-desc">Precio: mayor a menor</option>
+                <option value="descuento">Mayor descuento</option>
+                <option value="nombre">Nombre (A-Z)</option>
+              </select>
+            </label>
+          </div>
+          <div class="chips" data-active-chips></div>
+          <ul class="product-grid" data-catalog></ul>
+          <div class="empty" data-empty hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M8 10.8h5.6"/></svg>
+            <h3>No encontramos productos con esos filtros</h3>
+            <p>Prueba con otra búsqueda o escríbenos: te ayudamos a conseguir lo que necesitas.</p>
+            <button class="btn btn--primary" type="button" data-clear-filters>Ver todo el catálogo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shop-section" id="referidos" aria-labelledby="referidos-title" data-referidos>
+    <div class="shop-wrap referral">
+      <img src="/img/tienda/banners/referidos.svg" alt="" width="520" height="380" loading="lazy">
+      <div>
+        <span class="shop-eyebrow">Programa de referidos</span>
+        <h2 id="referidos-title">Refiere a un amigo y <span data-ref-desc>ambos ganan</span></h2>
+        <p data-ref-text></p>
+        <ol class="referral__steps">
+          <li><strong>Comparte</strong> la tienda con tus amigos y familiares.</li>
+          <li><strong>Tu referido</strong> escribe tu nombre o celular en «Código de referido» al finalizar su pedido.</li>
+          <li><strong>Ambos reciben</strong> el descuento en el siguiente pedido.</li>
+        </ol>
+        <button class="btn btn--primary" type="button" data-share>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+          Compartir tienda
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="shop-footer">
+  <div class="shop-wrap shop-footer__grid">
+    <div>
+      <img src="/img/logo-completo.png" alt="MarketFarma" width="1815" height="312" class="shop-footer__logo">
+      <p>Medicamentos, productos nutricionales, dermocosmética, cuidado personal e insumos médicos.</p>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <ul>
+        <li><a data-wa-help target="_blank" rel="noopener noreferrer">WhatsApp +57 313 864 8530</a></li>
+        <li><a href="mailto:mf.medicamentoseinsumos@gmail.com">mf.medicamentoseinsumos<wbr>@gmail.com</a></li>
+        <li>Medellín, Colombia</li>
+      </ul>
+    </div>
+    <div>
+      <h3>MarketFarma</h3>
+      <ul>
+        <li><a href="/nosotros">Nosotros</a></li>
+        <li><a href="/calidad">Calidad</a></li>
+        <li><a href="/aliados">Aliados</a></li>
+        <li><a href="/contacto">Contáctanos</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="shop-wrap shop-footer__legal">
+    <p>Los medicamentos de venta con fórmula médica se despachan únicamente con la prescripción vigente. La información de los productos es orientativa y no reemplaza la consulta con un profesional de la salud.</p>
+    <p>© <span data-year></span> MarketFarma · Precios en pesos colombianos sujetos a disponibilidad.</p>
+  </div>
+</footer>
+
+<!-- Detalle del producto -->
+<dialog class="detail" id="product-detail" aria-labelledby="detail-title">
+  <button class="icon-btn detail__close" type="button" aria-label="Cerrar" data-close-dialog>×</button>
+  <div class="detail__body" data-detail-body></div>
+</dialog>
+
+<!-- Carrito -->
+<dialog class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart__head">
+    <button class="icon-btn cart__back" type="button" aria-label="Volver al carrito" data-cart-back hidden>‹</button>
+    <h2 id="cart-title">Tu carrito</h2>
+    <button class="icon-btn" type="button" aria-label="Cerrar carrito" data-close-dialog>×</button>
+  </div>
+  <div class="cart__view" data-cart-items-view>
+    <ul class="cart__items" data-cart-items></ul>
+    <div class="cart__empty" data-cart-empty>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.6l2.2 11.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.1l1.6-6.8H6.1"/></svg>
+      <p>Tu carrito está vacío.</p>
+      <button class="btn btn--primary" type="button" data-close-dialog>Ver productos</button>
+    </div>
+    <div class="cart__summary" data-cart-summary>
+      <p class="cart__notice cart__notice--rx" data-cart-rx hidden>Tu pedido incluye productos con fórmula médica: deberás presentarla para el despacho.</p>
+      <p class="cart__notice" data-cart-quote hidden>Algunos productos tienen precio a cotizar: te confirmaremos el valor por WhatsApp.</p>
+      <div class="cart__ship" data-cart-ship></div>
+      <div class="cart__total"><span>Subtotal</span><strong data-cart-subtotal>$0</strong></div>
+      <p class="cart__note" data-ship-text></p>
+      <button class="btn btn--primary btn--block" type="button" data-checkout>Finalizar pedido</button>
+      <button class="shop-link cart__clear" type="button" data-clear-cart>Vaciar carrito</button>
+    </div>
+  </div>
+  <form class="cart__view cart__form" data-checkout-form hidden novalidate>
+    <p class="cart__intro">Completa tus datos y te enviaremos el pedido por WhatsApp para confirmarlo.</p>
+    <div class="field"><label for="co-nombre">Nombre completo *</label><input id="co-nombre" name="nombre" required autocomplete="name" maxlength="80"></div>
+    <div class="field"><label for="co-tel">Celular *</label><input id="co-tel" name="telefono" type="tel" required autocomplete="tel" maxlength="20" inputmode="tel"></div>
+    <div class="field-row">
+      <div class="field"><label for="co-ciudad">Ciudad *</label><input id="co-ciudad" name="ciudad" required autocomplete="address-level2" maxlength="60" value="Medellín"></div>
+      <div class="field"><label for="co-pago">Medio de pago</label><select id="co-pago" name="pago" data-pay-options></select></div>
+    </div>
+    <div class="field"><label for="co-dir">Dirección de entrega *</label><input id="co-dir" name="direccion" required autocomplete="street-address" maxlength="120" placeholder="Calle, número, barrio, apto"></div>
+    <div class="field" data-ref-field><label for="co-ref">Código de referido (opcional)</label><input id="co-ref" name="referido" maxlength="60" placeholder="Nombre o celular de quien te refirió"></div>
+    <div class="field"><label for="co-notas">Notas (opcional)</label><textarea id="co-notas" name="notas" maxlength="400" rows="2"></textarea></div>
+    <p class="cart__error" role="alert" data-form-error></p>
+    <div class="cart__total"><span>Subtotal</span><strong data-cart-subtotal>$0</strong></div>
+    <button class="btn btn--wa btn--block" type="submit">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-2-1-1 .9a4 4 0 0 1-2.2-2.2l.9-1-1-2z"/></svg>
+      Enviar pedido por WhatsApp
+    </button>
+    <p class="cart__note">Al enviar, se abrirá WhatsApp con el resumen de tu pedido. Aún no se realiza ningún cobro.</p>
+  </form>
+  <div class="cart__view cart__done" data-cart-done hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></svg>
+    <h3>¡Pedido listo para enviar!</h3>
+    <p>Abrimos WhatsApp con el resumen. Envía el mensaje y un asesor te confirmará disponibilidad, total y entrega.</p>
+    <a class="btn btn--wa btn--block" data-wa-again target="_blank" rel="noopener noreferrer">Abrir WhatsApp de nuevo</a>
+    <button class="btn btn--ghost btn--block" type="button" data-finish>Vaciar carrito y seguir comprando</button>
+  </div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+<script src="/js/tienda-datos.js?v=1" defer></script>
+<script src="/js/tienda.js?v=1" defer></script>
+</body>
+</html>

@@ -45,8 +45,8 @@ document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new D
 const cookieConsentName = 'marketfarma_cookie_consent';
 const cookieConsentEvent = 'marketfarma-cookie-consent';
 const excludedWelcomePaths = ['/404', '/404.html'];
-// URL de la tienda virtual. Mientras siga el valor de ejemplo, el aviso de la tienda no se muestra.
-const STORE_URL = 'https://TU-TIENDA-VIRTUAL.com';
+// URL de la tienda virtual (public/tienda.html). Todos los botones de "Tienda" la abren en otra pestaña.
+const STORE_URL = '/tienda';
 const storeConfigured = !STORE_URL.includes('TU-TIENDA-VIRTUAL');
 const storeWelcomeKey = 'marketfarma_store_welcome_seen';
 
