@@ -134,6 +134,7 @@
   const brandCounts = countBy('marca');
   $('[data-filter-marcas]').innerHTML = [...brandCounts.keys()].sort((a, b) => a.localeCompare(b, 'es')).map((m) =>
     `<label class="check"><input type="checkbox" value="${esc(m)}" data-marca><span>${esc(m)}</span><em>${brandCounts.get(m)}</em></label>`).join('');
+  $('[data-footer-cats]').innerHTML = Object.entries(LINEAS).map(([id, name]) => `<li><button type="button" data-cat="${esc(id)}">${esc(name)}</button></li>`).join('');
   $('[data-cat-nav]').innerHTML = `<li><button type="button" data-cat="">Todo</button></li>` +
     Object.entries(LINEAS).map(([id, name]) => `<li><button type="button" data-cat="${esc(id)}">${esc(name)}</button></li>`).join('');
 
@@ -347,8 +348,49 @@
     return { subtotal, units, quote, rx };
   };
 
+  // ---------- Contador del carrito en el ícono de la pestaña (favicon) ----------
+  // Dibuja el logo y encima, abajo a la derecha, la cantidad de productos del carrito.
+  const favLink = document.querySelector('link[rel="icon"]');
+  const favBase = new Image();
+  let favCount = 0;
+  const drawFavicon = (n) => {
+    favCount = n;
+    if (!favLink || !favBase.complete || !favBase.naturalWidth) return;
+    const size = 64;
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(favBase, 0, 0, size, size);
+    const text = n > 99 ? '99+' : String(n);
+    const h = 38;                                   // alto de la burbuja
+    const w = Math.max(h, 14 + text.length * 17);   // ancho según los dígitos
+    const x = size - w;
+    const y = size - h;
+    const pill = (px, py, pw, ph, color) => {       // rectángulo con puntas redondas
+      const r = ph / 2;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(px + r, py + r, r, Math.PI / 2, Math.PI * 1.5);
+      ctx.arc(px + pw - r, py + r, r, Math.PI * 1.5, Math.PI / 2);
+      ctx.closePath();
+      ctx.fill();
+    };
+    pill(x - 4, y - 4, w + 4, h + 4, '#fff');                // borde blanco para separarla del logo
+    pill(x, y, w, h, n > 0 ? '#e5383b' : '#0a3580');         // rojo con productos, azul oscuro en cero
+    ctx.fillStyle = '#fff';
+    ctx.font = `800 ${text.length > 2 ? 22 : 30}px Arial, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, x + w / 2, y + h / 2 + 2);
+    favLink.href = canvas.toDataURL('image/png');
+  };
+  favBase.addEventListener('load', () => drawFavicon(favCount));
+  favBase.src = '/img/favicon.png';
+
   const renderCart = () => {
     const { subtotal, units, quote, rx } = totals();
+    drawFavicon(units);
     const count = $('[data-cart-count]');
     count.textContent = units;
     count.classList.toggle('is-empty', units === 0);

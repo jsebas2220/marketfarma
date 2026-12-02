@@ -398,7 +398,15 @@ p { margin: 0 0 1em; }
   .business-chat__notice { right: 0; bottom: calc(100% + 10px); width: min(290px, calc(100vw - 24px)); }
   .business-chat__panel { right: 0; bottom: calc(100% + 8px); width: min(320px, calc(100vw - 24px)); max-height: calc(100dvh - 120px); }
 }
-.legal { border-top: 1px solid rgba(255,255,255,.14); margin-top: 44px; padding-top: 22px; font-size: .88rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.legal { border-top: 1px solid rgba(255,255,255,.14); margin-top: 44px; padding-top: 22px; font-size: .88rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px 40px; }
+.legal p { margin: 0; }
+.legal__msg { max-width: 70ch; }
+.legal__rights { text-align: right; white-space: nowrap; }
+@media (max-width: 720px) {
+  .legal { grid-template-columns: 1fr; text-align: center; }
+  .legal__msg { max-width: none; }
+  .legal__rights { text-align: center; white-space: normal; }
+}
 
 /* animación de entrada */
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .6s ease; }
