@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portal MarketFarma</title>
+<meta name="theme-color" content="#0b1f4a">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css?v=1">
+</head>
+<body class="portal">
+<main class="portal__card">
+  <a class="portal__logo" href="/" title="Volver al sitio"><img src="/img/logo-completo.png" alt="MarketFarma" width="1815" height="312"></a>
+
+  <!-- Inicio de sesión -->
+  <section data-login>
+    <h1>Portal administrativo</h1>
+    <p class="muted">Ingresa con tu usuario para administrar la tienda y ver los reportes de la empresa.</p>
+    <form class="form-stack" data-login-form novalidate>
+      <div class="field"><label for="usuario">Usuario</label><input id="usuario" name="usuario" autocomplete="username" required></div>
+      <div class="field"><label for="clave">Contraseña</label>
+        <div class="pass">
+          <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+          <button type="button" class="pass__toggle" data-toggle-pass aria-label="Mostrar contraseña">Ver</button>
+        </div>
+      </div>
+      <p class="form-error" role="alert" data-login-error></p>
+      <button class="btn btn--primary btn--block" type="submit">Ingresar</button>
+    </form>
+    <p class="portal__back"><a href="/">← Volver al sitio web</a></p>
+  </section>
+
+  <!-- Accesos (después de iniciar sesión) -->
+  <section data-hub hidden>
+    <h1>Hola, <span data-user>admin</span></h1>
+    <p class="muted">¿A dónde quieres ir?</p>
+    <div class="alert alert--warn" data-default-pass hidden>Estás usando la contraseña genérica. Cámbiala en <a href="/admin#configuracion">Configuración</a>.</div>
+    <div class="hub">
+      <a class="hub__item hub__item--main" href="/admin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span><strong>Administración de la plataforma</strong>Ventas, pedidos, productos, clientes y reportes</span>
+      </a>
+      <a class="hub__item" href="/tienda" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-2-6H5z"/><path d="M4 10v10h16V10M9 20v-6h6v6"/></svg>
+        <span><strong>Ver la tienda</strong>Se abre en otra pestaña</span>
+      </a>
+      <a class="hub__item" href="/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+        <span><strong>Ver el sitio web</strong>Se abre en otra pestaña</span>
+      </a>
+    </div>
+    <button class="btn btn--ghost btn--block" type="button" data-logout>Cerrar sesión</button>
+  </section>
+</main>
+<script src="/js/admin-auth.js?v=1" defer></script>
+<script src="/js/portal.js?v=1" defer></script>
+</body>
+</html>

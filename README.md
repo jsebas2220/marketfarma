@@ -36,3 +36,22 @@ Para producción, agrega y verifica en Resend el dominio que usarás como remite
     server.js            servidor Express + endpoint /api/contacto
     public/              páginas, css, js e imágenes
     public/css/styles.css  colores de marca (variables --blue y --sky)
+
+## Portal y administración (/portal → /admin)
+Se entra desde el pie de página del sitio o la tienda («Portal administrativo»), o directamente en `/portal`.
+
+- **Usuario genérico:** `admin` · **Contraseña:** `MarketFarma2026`. Cámbiala en Administración → Configuración.
+- **Secciones:** Resumen (ventas, pedidos, ticket promedio, gráficas por día, línea, producto, canal, ciudad y medio de pago), Pedidos (registrar, cambiar estado, buscar y exportar), Productos e inventario (precios, stock, agotados y exportar a la tienda), Clientes, Reportes (Excel/CSV e impresión a PDF) y Configuración.
+- Al abrirla por primera vez crea **pedidos de ejemplo** para ver los reportes. Se quitan en Configuración.
+- Archivos: `public/portal.html`, `public/admin.html`, `public/css/admin.css`, `public/js/admin-auth.js` (usuario y contraseña), `public/js/admin-datos.js` (datos) y `public/js/admin.js` (pantallas).
+
+### Administración: backend pendiente
+Mientras no haya backend, **los datos se guardan solo en el navegador de quien administra** (descarga copias de seguridad en Configuración) y el inicio de sesión **no es una protección real** (se valida en el navegador). Para el backend se necesita:
+
+1. **Inicio de sesión en el servidor** con contraseñas cifradas y sesión segura (cookie `HttpOnly`), y proteger `/admin` y `/api/admin/*`.
+2. **Base de datos** (por ejemplo PostgreSQL) con tablas de pedidos, clientes, productos e inventario.
+3. **Rutas sugeridas** (las pantallas solo usan las funciones de `MFDB` en `admin-datos.js`, así que basta con que esas funciones llamen a estas rutas y cambiar `fuente: 'api'`):
+   - `GET /api/admin/pedidos?desde&hasta` · `POST /api/admin/pedidos` · `PATCH /api/admin/pedidos/:id` · `DELETE /api/admin/pedidos/:id`
+   - `GET /api/admin/productos` · `PATCH /api/admin/productos/:id`
+   - `POST /api/pedidos` (público): lo llamaría la tienda al enviar el pedido por WhatsApp, para que llegue solo al panel.
+   - `GET /api/productos` (público): la tienda leería precios y stock de aquí en lugar de `tienda-datos.js`.

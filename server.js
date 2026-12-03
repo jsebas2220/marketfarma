@@ -29,6 +29,12 @@ app.use((req, res, next) => {
 
 app.use(express.json({ limit: '10kb' }));
 
+// Portal y administración: que los buscadores no los indexen
+app.use(['/portal', '/admin'], (req, res, next) => {
+  res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  next();
+});
+
 // En modo desarrollo (npm run dev) no se guarda caché, para ver los cambios de CSS/JS al recargar
 const IS_DEV = process.argv.includes('--dev');
 
@@ -128,4 +134,14 @@ app.use((req, res) => {
   res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html'));
 });
 
-app.listen(PORT, '0.0.0.0', () => console.log(`MarketFarma en http://localhost:${PORT}`));
+const server = app.listen(PORT, '0.0.0.0', () => console.log(`MarketFarma en http://localhost:${PORT}`));
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`\nEl puerto ${PORT} ya está en uso: probablemente el sitio ya está corriendo en otra terminal.`);
+    console.error(`- Abre http://localhost:${PORT} (quizás ya funciona), o`);
+    console.error('- cierra la otra terminal donde corre el servidor (o pulsa Ctrl + C en ella) y vuelve a ejecutar npm run dev, o');
+    console.error('- usa otro puerto:  $env:PORT=3005; npm run dev   (y abre http://localhost:3005)\n');
+    process.exit(1);
+  }
+  throw err;
+});

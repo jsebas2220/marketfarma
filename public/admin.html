@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" class="auth-pending">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administración | MarketFarma</title>
+<meta name="theme-color" content="#0b1f4a">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin.css?v=1">
+</head>
+<body class="admin">
+<a class="skip" href="#vista">Saltar al contenido</a>
+
+<aside class="sidebar" data-sidebar>
+  <a class="sidebar__brand" href="/portal" title="Volver al portal"><img src="/img/logo-completo.png" alt="MarketFarma" width="1815" height="312"><span>Administración</span></a>
+  <nav aria-label="Secciones">
+    <a href="#resumen" data-nav="resumen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Resumen</a>
+    <a href="#pedidos" data-nav="pedidos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l2 4v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7z"/><path d="M4 7h16M9 11h6"/></svg>Pedidos <span class="nav-badge" data-pending-badge hidden></span></a>
+    <a href="#productos" data-nav="productos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>Productos e inventario</a>
+    <a href="#clientes" data-nav="clientes"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3.5 2.8 3.5 6"/></svg>Clientes</a>
+    <a href="#reportes" data-nav="reportes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Reportes</a>
+    <a href="#configuracion" data-nav="configuracion"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Configuración</a>
+  </nav>
+  <div class="sidebar__foot">
+    <a href="/tienda" target="_blank" rel="noopener">Ver tienda ↗</a>
+    <a href="/" target="_blank" rel="noopener">Ver sitio web ↗</a>
+  </div>
+</aside>
+<button class="sidebar-backdrop" type="button" aria-label="Cerrar menú" data-sidebar-close hidden></button>
+
+<div class="main">
+  <header class="topbar">
+    <button class="icon-btn topbar__menu" type="button" aria-label="Abrir menú" data-sidebar-open><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <h1 class="topbar__title" data-title>Resumen</h1>
+    <div class="range" data-range role="group" aria-label="Periodo">
+      <button type="button" data-preset="hoy">Hoy</button>
+      <button type="button" data-preset="7">7 días</button>
+      <button type="button" data-preset="30">30 días</button>
+      <button type="button" data-preset="90">90 días</button>
+      <button type="button" data-preset="mes">Este mes</button>
+    </div>
+    <div class="user">
+      <span class="user__avatar" aria-hidden="true">A</span>
+      <span class="user__name" data-user>admin</span>
+      <button class="btn btn--ghost btn--sm" type="button" data-logout>Salir</button>
+    </div>
+  </header>
+
+  <div class="notice" data-demo-notice hidden>
+    <strong>Datos de ejemplo:</strong> <span data-demo-text></span>
+    <a href="#configuracion">Administrar</a>
+  </div>
+
+  <main id="vista" class="view" tabindex="-1" data-view></main>
+</div>
+
+<!-- Panel lateral para detalle / formularios -->
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+  <div class="drawer__head">
+    <h2 id="drawer-title" data-drawer-title></h2>
+    <button class="icon-btn" type="button" aria-label="Cerrar" data-close>×</button>
+  </div>
+  <div class="drawer__body" data-drawer-body></div>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" data-toast hidden></div>
+
+<script src="/js/admin-auth.js?v=1"></script>
+<script src="/js/tienda-datos.js?v=1"></script>
+<script src="/js/admin-datos.js?v=1" defer></script>
+<script src="/js/admin.js?v=1" defer></script>
+</body>
+</html>
